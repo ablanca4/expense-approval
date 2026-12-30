@@ -1,0 +1,10 @@
+// The first models (users and roles) arrive with the login milestone.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

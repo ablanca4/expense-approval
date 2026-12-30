@@ -1,0 +1,24 @@
+name: expense-approval
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      # Local development only. Real credentials never go in this repository.
+      POSTGRES_USER: expenses
+      POSTGRES_PASSWORD: expenses
+      POSTGRES_DB: expenses
+    ports:
+      # 5433 on your machine, because 5432 is often taken by another Postgres.
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U expenses -d expenses']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:
