@@ -2,3 +2,11 @@ packages:
   - apps/*
   - packages/*
   - e2e
+
+# Packages can run scripts when installed, which is a common route for malicious code.
+# pnpm makes us decide for each one. Everything we use works without them, except that
+# Prisma's engine script downloads the program that runs database migrations.
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: false
+  prisma: false
