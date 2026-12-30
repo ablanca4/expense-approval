@@ -50,3 +50,4 @@ Before the first `pnpm test:e2e`, download its browser with `pnpm --filter @expe
 - [GLOSSARY.md](GLOSSARY.md): what the business terms mean
 - [docs/adr](docs/adr): why the major decisions were made
 - [docs/learning-log](docs/learning-log): what I learned from each piece of work
+- [Issues](https://github.com/ablanca4/expense-approval/issues) and [milestones](https://github.com/ablanca4/expense-approval/milestones): what is done, what comes next and what was left out on purpose
